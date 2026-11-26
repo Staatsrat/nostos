@@ -18,13 +18,11 @@ int post(const char* base_url_m, const char* firststuff) {
         }
         return 0;
 }
-
 std::string get(const char* base_url_m){
-        std::cout << "\n";
+        std::cout << std::unitbuf;
         const char* base_url = base_url_m;
         httplib::Client client(base_url);
         auto res = client.Get("/entries");
-
         if (res) {
         } else {
                 return "error\n";
@@ -38,17 +36,22 @@ std::string get(const char* base_url_m){
         }
         return "\n";
 }
-
 int main(){
-        std::cout << "       Started       \n";
-        std::cout << "---------------------\n";
+        std::cout << "***\n";
         const char* base_url_m = "127.0.0.1:8000";
-        const char* firststuff = "007";
+        //unice ID maybe with system Infos
+        const char* firststuff = "0001";
         post(base_url_m, firststuff);
+        std::string got_command = "";
+        std::string command = "0001";
         while(true){
-                std::string command = get(base_url_m);
-                std::cout << "Current in com: \n" << command;
+                std::string got_command = get(base_url_m);
+                if(command != got_command){
+                        std::cout << got_command << "\n";
+                        command = got_command;
+                } else {
+                        ;
+                }
                 sleep(10);
         }
-
 }
